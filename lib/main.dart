@@ -16,12 +16,23 @@ class MyBcaApp extends StatelessWidget {
   }
 }
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  // warna
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
+
   final Color bcaBlue = const Color(0xFF0060AF);
-  final Color bcaAccent = const Color(0xFFF8F1FF);
+
+  void _onItemTapped(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,19 +49,9 @@ class HomeScreen extends StatelessWidget {
             fontStyle: FontStyle.italic,
           ),
         ),
-        actions: [
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.settings_outlined, color: Colors.white),
-          ),
-          IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.logout, color: Colors.white),
-          ),
-        ],
       ),
 
-      // ✅ BODY
+      // BODY SUDAH BENAR
       body: SingleChildScrollView(
         child: Column(
           children: [
@@ -76,11 +77,11 @@ class HomeScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(15),
-                boxShadow: [
+                boxShadow: const [
                   BoxShadow(
                     color: Colors.black12,
                     blurRadius: 10,
-                    offset: const Offset(0, 5),
+                    offset: Offset(0, 5),
                   ),
                 ],
               ),
@@ -92,6 +93,7 @@ class HomeScreen extends StatelessWidget {
                         "Rekening 901415380510",
                         style: TextStyle(color: Colors.cyan[800], fontSize: 13),
                       ),
+                      const SizedBox(width: 5),
                       const Icon(
                         Icons.keyboard_arrow_down,
                         size: 18,
@@ -100,9 +102,9 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Row(
+                  const Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: const [
+                    children: [
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -173,12 +175,13 @@ class HomeScreen extends StatelessWidget {
         ),
       ),
 
-      // ✅ BOTTOM NAV (INI POSISI YANG BENAR)
+      //BOTTOM NAV AMAN
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         selectedItemColor: bcaBlue,
         unselectedItemColor: Colors.grey,
-        currentIndex: 0,
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Beranda'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'Riwayat'),
@@ -193,6 +196,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  // WIDGET HELPER
   Widget _buildSectionTitle(String title) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
